@@ -13,7 +13,8 @@ import { SallaSocialShare } from '@salla.sa/twilight-components-react/social-sha
 import { SallaInstallment } from '@salla.sa/twilight-components-react/installment';
 import { useHydrated } from '../../hooks/useHydrated';
 import { useMobileViewport } from '../../hooks/useMobileViewport';
-import { youtubeFacades } from '../../lib/descriptionVideos';
+import { demoteDescriptionH1, youtubeFacades } from '../../lib/descriptionVideos';
+import { isBetaProduct } from '../../lib/productStatus';
 import { canSwitchScope } from '../../lib/storeSwitchers';
 import { ProductMetadata } from './ProductMetadata';
 import { WishlistHeartButton } from './WishlistHeartButton';
@@ -74,6 +75,10 @@ export function ProductDetails({
       <div className="mb-2.5 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-xl md:text-2xl leading-10 font-bold text-gray-800">{product.name}</h1>
+          {/* NOXUS: a beta release says so beside its name (tag "beta" or a beta badge). */}
+          {isBetaProduct(product) && (
+            <p className="nx-status nx-status--beta">{t('nx.badge.beta_long', 'Beta release')}</p>
+          )}
           {product.subtitle && (
             <h2 className="product-entry__sub-title text-sm text-gray-500 leading-6 font-normal">
               {product.subtitle}
@@ -259,7 +264,7 @@ function ProductDescription({ product }: { product: Product }) {
   if (!product.description) return null;
 
   const description = youtubeFacades(
-    lazyIframes(product.description.replace(/&nbsp;/g, '\n')),
+    lazyIframes(demoteDescriptionH1(product.description.replace(/&nbsp;/g, '\n'))),
     playingVideos,
     t('pages.products.play_video', 'Play video')
   );

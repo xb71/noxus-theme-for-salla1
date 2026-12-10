@@ -15,7 +15,6 @@ import {
   FeaturedProducts,
   featuredProductsConfig,
   FixedProducts,
-  LatestProducts,
   MainLinks,
   PhotosSlider,
   ProductsSlider,
@@ -26,6 +25,8 @@ import {
   NoxusRegions,
   NoxusLines,
   NoxusDelivery,
+  NoxusProducts,
+  NoxusHomeDefault,
 } from './components/home';
 import { Blog } from './components/home/Blog';
 import {
@@ -85,8 +86,9 @@ registerHomeComponents({
   'featured-products-special-product': FeaturedProductsWithSpecialProduct,
   // Fork of the engine block so its grid renders the theme's ProductCard wrapper.
   'fixed-products': FixedProducts,
-  // Fork of the engine's no-blocks fallback, for the same reason.
-  'latest-products': LatestProducts,
+  // The page of a store with no blocks placed yet: NOXUS composes it from the
+  // store's own data (newest products, sections, delivery) under the hero.
+  'latest-products': NoxusHomeDefault,
   'slider-products-with-header': SliderProductsWithHeader,
   'enhanced-square-banners': EnhancedSquareBanners,
   blog: Blog,
@@ -95,6 +97,7 @@ registerHomeComponents({
   'noxus-regions': NoxusRegions,
   'noxus-lines': NoxusLines,
   'noxus-delivery': NoxusDelivery,
+  'noxus-products': NoxusProducts,
 });
 
 // Wrapper `<section>` classes for `featured-products` — the engine only styles
@@ -106,6 +109,10 @@ registerHomeComponentConfig({
   'noxus-regions': { className: 's-block s-block--noxus-regions', height: '260px' },
   'noxus-lines': { className: 's-block s-block--noxus-lines', height: '320px' },
   'noxus-delivery': { className: 's-block s-block--noxus-delivery', height: '360px' },
+  'noxus-products': { className: 's-block s-block--noxus-products', height: '420px' },
+  // Replaces the engine's `container mt-6` wrapper: each part of the default
+  // page sets its own container and spacing.
+  'latest-products': { className: 's-block s-block--nx-home-default' },
   'featured-products': featuredProductsConfig,
   'featured-products-special-offer': featuredProductsConfig,
   'featured-products-special-product': featuredProductsConfig,

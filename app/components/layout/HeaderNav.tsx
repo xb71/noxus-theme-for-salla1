@@ -11,11 +11,9 @@ import {
 } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
 import { Image, Link } from '@salla.sa/twilight-theme-engine/common';
-import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import type { MenuItem } from '@salla.sa/twilight-theme-engine/types';
 import {
   ArrowLeftIcon,
@@ -35,7 +33,7 @@ import { useScrollLock } from '../../hooks/useScrollLock';
 import { afterNextPaint } from '../../lib/afterNextPaint';
 import { builtInMenuKind, type BuiltInMenuKind } from '../../lib/menuItemKind';
 import { canSwitchScope, openStoreSwitcher, type StoreSwitcher } from '../../lib/storeSwitchers';
-import { pruneUntitled } from '../../lib/menuOverflow';
+import { useHeaderMenu } from '../../hooks/useHeaderMenu';
 
 interface HeaderNavProps {
   open: boolean;
@@ -430,8 +428,8 @@ function useDrawerTransition(open: boolean) {
  * `04-components/header.scss`.
  */
 export const HeaderNav = memo(function HeaderNav({ open, onClose }: HeaderNavProps) {
-  const { data: rawItems = [] } = useQuery(menu.queries.header());
-  const items = useMemo(() => pruneUntitled(rawItems), [rawItems]);
+  // The merchant's header menu, or the store's categories while it is empty.
+  const { items } = useHeaderMenu();
 
   const { rootRef, mounted, entered, itemsIn } = useDrawerTransition(open);
 

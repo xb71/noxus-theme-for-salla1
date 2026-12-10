@@ -190,5 +190,13 @@
   "nx.next.view_order": "تفاصيل الطلب",
   "nx.orders.help": "افتح أي طلب لترى حالته ومنتجاته. لأي استفسار تواصل معنا واذكر رقم الطلب.",
   "nx.thankyou.title": "شكرًا لطلبك من {store}",
-  "blocks.products.no_products_found": "لا توجد منتجات في هذا العرض"
+  "blocks.products.no_products_found": "لا توجد منتجات في هذا العرض",
+  "nx.nav.all_products": "كل المنتجات",
+  "nx.products.latest": "وصل حديثًا",
+  "nx.products.best": "الأكثر مبيعًا",
+  "nx.products.offers": "عروض وتخفيضات",
+  "nx.products.picked": "اخترناها لك",
+  "nx.sections.title": "أقسام المتجر",
+  "nx.badge.beta": "BETA",
+  "nx.badge.beta_long": "إصدار تجريبي (BETA)"
 }

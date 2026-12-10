@@ -14,3 +14,5 @@ export { NoxusHero } from './NoxusHero';
 export { NoxusRegions } from './NoxusRegions';
 export { NoxusLines } from './NoxusLines';
 export { NoxusDelivery } from './NoxusDelivery';
+export { NoxusProducts } from './NoxusProducts';
+export { NoxusHomeDefault } from './NoxusHomeDefault';

@@ -1,7 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
-import { pruneUntitled } from '../lib/menuOverflow';
+import { useHeaderMenu } from './useHeaderMenu';
 
 /**
  * Whether the nav drawer (`HeaderNav`) has anything to show: the store's header
@@ -11,9 +9,9 @@ import { pruneUntitled } from '../lib/menuOverflow';
  */
 export function useNavHasContent(): boolean {
   const { store } = useTwilight();
-  const { data: items, isSuccess } = useQuery(menu.queries.header());
+  const { items, isSuccess } = useHeaderMenu();
   const hasSwitchers = Boolean(
     store?.settings?.is_multilingual || store?.scope || store?.settings?.currencies_enabled
   );
-  return !isSuccess || hasSwitchers || pruneUntitled(items ?? []).length > 0;
+  return !isSuccess || hasSwitchers || items.length > 0;
 }

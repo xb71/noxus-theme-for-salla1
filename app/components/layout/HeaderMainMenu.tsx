@@ -11,7 +11,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from '@salla.sa/twilight-theme-engine/common';
 import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import { useTwilight } from '@salla.sa/twilight-theme-engine/providers';
-import { menu } from '@salla.sa/twilight-theme-engine/api/menu';
 import { product } from '@salla.sa/twilight-theme-engine/api/product';
 import type { MenuItem } from '@salla.sa/twilight-theme-engine/types';
 import { ProductCard } from '../product';
@@ -21,15 +20,14 @@ import {
   fitCount,
   menuProductIds,
   panelColumns,
-  pruneUntitled,
   splitMenu,
 } from '../../lib/menuOverflow';
 import { useDismissOnNavigate } from '../../hooks/useDismissOnNavigate';
+import { useHeaderMenu } from '../../hooks/useHeaderMenu';
 
 /** Layout effects measure before paint; on the server there is nothing to measure. */
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
-const NO_ITEMS: MenuItem[] = [];
 
 /** What one measurement of the full, one-line menu found. */
 interface Measured {
@@ -72,8 +70,8 @@ export function HeaderMainMenu() {
   const { t } = useTranslation();
   const oneLine =
     (theme?.settings as { enable_more_menu?: boolean } | undefined)?.enable_more_menu !== false;
-  const { data: rawItems = NO_ITEMS } = useQuery(menu.queries.header());
-  const items = useMemo(() => pruneUntitled(rawItems), [rawItems]);
+  // The merchant's header menu, or the store's categories while it is empty.
+  const { items } = useHeaderMenu();
 
   if (!oneLine) return <WrappedMenu items={items} />;
   return <OneLineMenu items={items} moreTitle={t('common.titles.more', 'More')} />;

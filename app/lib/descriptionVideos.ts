@@ -53,3 +53,13 @@ export function youtubeFacades(
     );
   });
 }
+
+/**
+ * A merchant's description that opens with its own `<h1>` (Salla's editor
+ * offers one) would give the product page two: the product name is already
+ * the page's `<h1>`. Each `<h1>` in the description becomes an `<h2>`, which
+ * keeps the merchant's structure and gives the page one main heading.
+ */
+export function demoteDescriptionH1(html: string): string {
+  return html.replace(/<(\/?)h1(?=[\s>/])/gi, '<$1h2');
+}

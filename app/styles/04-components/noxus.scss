@@ -1255,3 +1255,304 @@ html[data-nx-brand] .profile-header.gradient-bg {
     color: rgb(245 242 250 / 0.85);
   }
 }
+
+/* ---------- products, by how many there are (AdaptiveProducts) ---------- */
+
+.nx-home-default {
+  display: flex;
+  flex-direction: column;
+}
+
+.nx-products,
+.nx-sections {
+  padding-block: 2rem;
+
+  @media (min-width: 1024px) {
+    padding-block: 3rem;
+  }
+}
+
+.nx-products--loading {
+  min-height: 24rem;
+}
+
+.nx-products__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+
+  .nx-section-title {
+    margin: 0;
+  }
+}
+
+.nx-link-more {
+  flex-shrink: 0;
+  color: rgb(var(--theme-muted));
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(var(--theme-line));
+
+  &:hover {
+    color: rgb(var(--theme-main));
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--nx-cyan);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Two to four products: one row of cards at a reading width, from the start
+   edge, instead of four stretched columns or a half-empty carousel. */
+.nx-products__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(var(--nx-cols, 4), minmax(0, 17.5rem));
+    gap: 1.25rem;
+  }
+
+  > li {
+    display: flex;
+  }
+
+  > li > * {
+    flex: 1;
+  }
+}
+
+/* One product: the store's feature, as wide as the page. The theme's own
+   horizontal card, so price, stock and the add-to-cart button are the same
+   as in every list; only its proportions change. */
+.nx-spotlight .s-product-card-entry.s-product-card-horizontal {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgb(var(--theme-line));
+  border-radius: var(--nx-radius-lg);
+  background: rgb(var(--theme-surface));
+  box-shadow: none;
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    min-height: 22rem;
+  }
+
+  .s-product-card-image {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    border-radius: 0;
+    background: rgb(var(--theme-surface-alt));
+
+    /* The picture fills the frame without sizing it: the frame's height is
+       its ratio on a phone and the text's height beside it on a wider screen. */
+    > a {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    [style*='aspect-ratio'] {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto !important;
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Beside the text the picture runs the card's full height: the grid
+       stretches it, and the starter's fixed card-image height must not. */
+    @media (min-width: 768px) {
+      align-self: stretch;
+      aspect-ratio: auto;
+      height: auto !important;
+      max-height: none;
+    }
+  }
+
+  .s-product-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+
+    @media (min-width: 768px) {
+      padding: 2.5rem 2.75rem;
+    }
+  }
+
+  .s-product-card-content-title {
+    font-family: var(--nx-font-display);
+    font-weight: 700;
+    font-size: var(--nx-step-3);
+    line-height: 1.35;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    display: block;
+    overflow: visible;
+
+    a {
+      color: rgb(var(--theme-main));
+      font-size: inherit;
+      line-height: inherit;
+    }
+  }
+
+  .s-product-card-content-subtitle {
+    margin-block-start: 0.5rem;
+    font-size: var(--nx-step-0);
+    line-height: 1.75;
+    color: rgb(var(--theme-muted));
+    opacity: 1;
+  }
+
+  .s-product-card-content-sub {
+    margin-block-start: 0.25rem;
+  }
+
+  :is(.s-product-card-price, .s-product-card-sale-price h4, .s-product-card-starting-price h4) {
+    font-size: var(--nx-step-2);
+  }
+
+  .s-product-card-content-footer {
+    margin-block-start: 0.5rem;
+    max-width: 24rem;
+  }
+}
+
+/* ---------- store sections (categories) ------------------------------ */
+
+.nx-sections__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(var(--nx-count, 4), minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.nx-section-tile {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 7.5rem;
+  height: 100%;
+  padding: 1rem 1.125rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--theme-line));
+  border-radius: var(--nx-radius-lg);
+  background: rgb(var(--theme-surface));
+  color: rgb(var(--theme-main));
+  transition: border-color 0.15s ease;
+
+  @media (min-width: 1024px) {
+    min-height: 9.5rem;
+    padding: 1.25rem 1.375rem;
+  }
+
+  &:hover {
+    border-color: var(--nx-accent-soft);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--nx-cyan);
+    outline-offset: 2px;
+  }
+
+  &--image {
+    color: #fff;
+    border-color: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to top, rgb(10 10 31 / 0.82), rgb(10 10 31 / 0.1) 70%);
+    }
+  }
+}
+
+.nx-section-tile__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nx-section-tile__name {
+  font-family: var(--nx-font-display);
+  font-weight: 700;
+  font-size: var(--nx-step-1);
+  line-height: 1.4;
+}
+
+/* ---------- product status: beta ------------------------------------- */
+
+/* A beta release is a status, not a sale: ice-blue on the canvas instead of
+   the red sale pill (product.scss). */
+.s-product-card-promotion-title.nx-badge--beta {
+  background: rgb(10 10 31 / 0.82);
+  color: var(--nx-cyan);
+  border: 1px solid rgb(67 221 242 / 0.55);
+  letter-spacing: 0.02em;
+  box-shadow: none;
+}
+
+.nx-status {
+  display: inline-flex;
+  align-items: center;
+  margin-block: 0.375rem 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  &--beta {
+    color: var(--nx-cyan);
+    border: 1px solid rgb(67 221 242 / 0.5);
+    background: rgb(67 221 242 / 0.08);
+  }
+}
+
+html:not([data-color-scheme='dark']) .nx-status--beta {
+  color: #0b6b7a; // the ice blue, dark enough for 4.5:1 on white
+  border-color: rgb(11 107 122 / 0.45);
+  background: rgb(11 107 122 / 0.06);
+}

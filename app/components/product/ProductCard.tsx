@@ -15,6 +15,7 @@ import { withImageFallback } from '../../lib/productImage';
 import { withPriceDash } from '../../lib/priceDash';
 import type { RegionKey } from '../../lib/noxus';
 import { CardRegion } from '../noxus/CardRegion';
+import { isBetaProduct, saysBeta } from '../../lib/productStatus';
 import { useShowPriceAsDash } from './PriceAmount';
 import { WishlistHeartButton } from './WishlistHeartButton';
 
@@ -117,7 +118,12 @@ export const ProductCard = memo(function ProductCard({
       return <div className="s-product-card-promotion-title">{product.preorder.label}</div>;
     }
     if (product.promotion_title) {
-      return <div className="s-product-card-promotion-title">{product.promotion_title}</div>;
+      // NOXUS: a badge that says "beta" gets the beta look, so it reads as a status, not a sale.
+      const beta = saysBeta(product.promotion_title) ? ' nx-badge--beta' : '';
+      return <div className={`s-product-card-promotion-title${beta}`}>{product.promotion_title}</div>;
+    }
+    if (isBetaProduct(rawProduct)) {
+      return <div className="s-product-card-promotion-title nx-badge--beta">{t('nx.badge.beta', 'BETA')}</div>;
     }
     if (withQuantity && product?.quantity) {
       return (

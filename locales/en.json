@@ -190,5 +190,13 @@
   "nx.next.view_order": "Order details",
   "nx.orders.help": "Open an order to see its status and items. For any question, contact us with the order number.",
   "nx.thankyou.title": "Thank you for your order from {store}",
-  "blocks.products.no_products_found": "No products in this offer"
+  "blocks.products.no_products_found": "No products in this offer",
+  "nx.nav.all_products": "All products",
+  "nx.products.latest": "New in",
+  "nx.products.best": "Best sellers",
+  "nx.products.offers": "Offers",
+  "nx.products.picked": "Picked for you",
+  "nx.sections.title": "Store sections",
+  "nx.badge.beta": "BETA",
+  "nx.badge.beta_long": "Beta release (BETA)"
 }

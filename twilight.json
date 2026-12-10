@@ -1499,6 +1499,129 @@
             ]
         },
         {
+            "key": "4dd3bf5e-e01f-4ded-a902-ee8b99c97da4",
+            "title": {
+                "ar": "NOXUS: المنتجات",
+                "en": "NOXUS: Products"
+            },
+            "icon": "sicon-shopping-bag",
+            "path": "home.noxus-products",
+            "fields": [
+                {
+                    "id": "static-desc",
+                    "type": "static",
+                    "format": "description",
+                    "value": "<div>يتغير شكل العرض بعدد المنتجات: منتج واحد يظهر بعرض الصفحة، ومن منتجين إلى أربعة في صف واحد، وأكثر من ذلك في شريط يُمرَّر. ويختفي القسم كله إذا لم يوجد منتج يُعرض.</div>"
+                },
+                {
+                    "id": "title",
+                    "type": "string",
+                    "format": "text",
+                    "label": "العنوان (اختياري)",
+                    "description": "فارغ = عنوان مناسب للمصدر، مثل «وصل حديثًا» أو «الأكثر مبيعًا».",
+                    "multilanguage": true,
+                    "required": false,
+                    "value": "",
+                    "maxLength": 60
+                },
+                {
+                    "id": "source",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "Manual",
+                    "icon": "sicon-list",
+                    "label": "المنتجات من",
+                    "required": true,
+                    "options": [
+                        {
+                            "label": "أحدث المنتجات",
+                            "value": "latest_products",
+                            "key": "nx-products-latest"
+                        },
+                        {
+                            "label": "الأكثر مبيعًا (حسب مبيعات متجرك)",
+                            "value": "most_sales",
+                            "key": "nx-products-best"
+                        },
+                        {
+                            "label": "المنتجات المخفّضة",
+                            "value": "offers",
+                            "key": "nx-products-offers"
+                        },
+                        {
+                            "label": "تصنيف",
+                            "value": "category",
+                            "key": "nx-products-category"
+                        },
+                        {
+                            "label": "منتجات تختارها",
+                            "value": "chosen_products",
+                            "key": "nx-products-chosen"
+                        }
+                    ],
+                    "selected": [
+                        {
+                            "label": "أحدث المنتجات",
+                            "value": "latest_products",
+                            "key": "nx-products-latest"
+                        }
+                    ]
+                },
+                {
+                    "id": "category",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "categories",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "label": "التصنيف",
+                    "multichoice": false,
+                    "searchable": true,
+                    "required": false,
+                    "selected": [],
+                    "options": [],
+                    "conditions": [
+                        {
+                            "id": "source",
+                            "operation": "=",
+                            "value": "category"
+                        }
+                    ]
+                },
+                {
+                    "id": "chosen_products",
+                    "type": "items",
+                    "format": "dropdown-list",
+                    "source": "products",
+                    "icon": "sicon-keyboard_arrow_down",
+                    "label": "المنتجات",
+                    "multichoice": true,
+                    "searchable": true,
+                    "required": false,
+                    "maxLength": 12,
+                    "selected": [],
+                    "options": [],
+                    "conditions": [
+                        {
+                            "id": "source",
+                            "operation": "=",
+                            "value": "chosen_products"
+                        }
+                    ]
+                },
+                {
+                    "id": "limit",
+                    "type": "number",
+                    "format": "integer",
+                    "icon": "sicon-hashtag",
+                    "label": "أقصى عدد للمنتجات",
+                    "value": 8,
+                    "minimum": 1,
+                    "maximum": 24,
+                    "required": false
+                }
+            ]
+        },
+        {
             "key": "186b3f4f-25cf-4d3c-abca-cef7eed6f0ab",
             "title": {
                 "en": "Enhances Animated Images",

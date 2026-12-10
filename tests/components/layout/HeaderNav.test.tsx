@@ -36,6 +36,11 @@ vi.mock('@salla.sa/twilight-theme-engine/providers', () => ({
   }),
 }));
 
+// The header falls back to the store's categories when its menu is empty
+// (hooks/useHeaderMenu); these tests are about the merchant's own menu.
+vi.mock('@salla.sa/twilight-theme-engine/api/category', () => ({
+  category: { queries: { list: () => ({ queryKey: ['categories'] }) } },
+}));
 vi.mock('@salla.sa/twilight-theme-engine/api/menu', () => ({
   menu: { queries: { header: () => ({ queryKey: ['menus', 'header'] }) } },
 }));
