@@ -2,14 +2,15 @@ export type ColorScheme = 'light' | 'dark' | 'system';
 
 /**
  * Read the `dark_mode` dropdown setting (a string, or `[{ value }]`).
- * Anything unknown or missing is `light`, so a store that never set it renders
- * exactly as before.
+ * Anything unknown or missing is `dark`, the default twilight.json declares:
+ * a store that never saved its theme settings sends no value at all, and must
+ * look the way the theme editor says it does (NOXUS is dark by default).
  */
 export function colorScheme(raw: unknown): ColorScheme {
   const first = Array.isArray(raw) ? raw[0] : raw;
   const value =
     typeof first === 'string' ? first : (first as { value?: string } | undefined)?.value;
-  return value === 'dark' || value === 'system' ? value : 'light';
+  return value === 'light' || value === 'system' ? value : 'dark';
 }
 
 /** The `dark_mode` setting from the theme's settings object, which the engine's types don't list. */
@@ -40,11 +41,11 @@ export const SHOPPER_SCHEME_COOKIE = 'theme_color_scheme';
 const SHOPPER_SCHEME_MAX_AGE = 60 * 60 * 24 * 365;
 
 /**
- * Whether the header toggle (`dark_mode_toggle`) shows. On by default: a store
- * that hasn't saved the setting yet has it on, until the merchant turns it off.
+ * Whether the header toggle (`dark_mode_toggle`) shows. Off by default, as
+ * twilight.json declares it: only a merchant who turns it on gets the toggle.
  */
 export function shopperToggleEnabled(settings: object | undefined): boolean {
-  return (settings as { dark_mode_toggle?: unknown } | undefined)?.dark_mode_toggle !== false;
+  return (settings as { dark_mode_toggle?: unknown } | undefined)?.dark_mode_toggle === true;
 }
 
 /** The shopper's choice in a `document.cookie` string, or null. */

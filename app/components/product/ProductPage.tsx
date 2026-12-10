@@ -133,12 +133,12 @@ export function ProductPage({ product: initialProduct, page }: ProductPageProps)
               product={initialProduct}
               sku={product.sku}
               barcode={product.barcode}
-              showTags={theme.settings.show_tags}
+              showTags={theme.settings.show_tags !== false}
             />
             <HookSlot name="product:details.end" />
 
             <HookSlot name="product:single.form.start" />
-            <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart} />
+            <AddToCartForm product={product} stickyAddToCart={theme.settings.sticky_add_to_cart !== false} />
             <HookSlot name="product:single.form.end" />
             {/* Twig renders this hook and its merchant blocks after the form */}
             <HookSlot name="product:single.description.end" context={{ product }} />

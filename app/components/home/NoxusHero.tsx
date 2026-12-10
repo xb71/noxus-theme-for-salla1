@@ -69,8 +69,9 @@ function useMounted() {
  * store's line and its calls to action, and the product lines along the foot,
  * so the first screen already says NOXUS sells more than one thing.
  *
- * Winter snow is opt-in for the merchant (`nx_campaign` = winter) and
- * switchable for the visitor; the default theme has no seasonal effect.
+ * Winter snow runs while the merchant's campaign is winter (`nx_campaign`,
+ * the theme's default) and each visitor can pause it; it never runs for a
+ * visitor who asked their device for reduced motion.
  */
 export const NoxusHero = memo(function NoxusHero({ data }: NoxusHeroProps) {
   const { t } = useTranslation();

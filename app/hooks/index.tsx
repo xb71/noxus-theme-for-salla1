@@ -9,6 +9,7 @@ import { ProductNotice } from '../components/noxus/ProductNotice';
 import { OrdersHelp } from '../components/noxus/OrdersHelp';
 import { NotFoundHelp } from '../components/noxus/NotFoundHelp';
 import { PreviewLabel } from '../components/noxus/PreviewLabel';
+import { DefaultHomeHero } from '../components/noxus/DefaultHomeHero';
 
 /**
  * The thank-you page hooks, in render order. The merchant's thank-you blocks
@@ -63,6 +64,11 @@ export function registerThemeHooks() {
     },
     50
   );
+
+  // NOXUS: the mountain hero at the top of the home page, from the theme
+  // settings, so the store shows NOXUS before any home block is placed. It
+  // steps aside for the "NOXUS: Hero" block when the merchant adds one.
+  hookRegistry.register(HookName.HOME_START, () => <DefaultHomeHero />, 10);
 
   // NOXUS: account-region switcher above every product listing. The slot
   // passes no context; RegionBar reads the current URL itself.

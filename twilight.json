@@ -280,6 +280,172 @@
             "selected": true
         },
         {
+            "id": "nx-hero-line",
+            "type": "static",
+            "format": "line"
+        },
+        {
+            "id": "nx-hero-title",
+            "type": "static",
+            "format": "title",
+            "value": "NOXUS: الواجهة الجبلية",
+            "variant": "h6"
+        },
+        {
+            "id": "nx-hero-desc",
+            "type": "static",
+            "format": "description",
+            "value": "<div>تظهر أعلى الصفحة الرئيسية دون إضافة أي عنصر. إذا أضفت عنصر «NOXUS: الواجهة الرئيسية» من عناصر الصفحة، يحل محلها بإعداداته.</div>"
+        },
+        {
+            "id": "nx_home_hero",
+            "type": "boolean",
+            "format": "switch",
+            "icon": "sicon-toggle-off",
+            "label": "عرض الواجهة الجبلية أعلى الصفحة الرئيسية",
+            "value": true,
+            "selected": true,
+            "required": false
+        },
+        {
+            "id": "nx_hero_image",
+            "type": "string",
+            "format": "image",
+            "icon": "sicon-image",
+            "label": "صورة الواجهة (اختياري)",
+            "description": "فارغ = صورة الجبل الثلجي المرفقة بالثيم، وهي مرخّصة للاستخدام التجاري. إن استبدلتها فاستخدم صورة عرضية بعرض 1920 بكسل على الأقل تملك حق استخدامها.",
+            "value": null,
+            "required": false,
+            "placeholder": null,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "nx_hero_image_alt",
+            "type": "string",
+            "format": "text",
+            "icon": "sicon-format-text-alt",
+            "label": "وصف الصورة لقارئات الشاشة (اختياري)",
+            "value": "",
+            "required": false,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "nx_hero_heading",
+            "type": "string",
+            "format": "text",
+            "icon": "sicon-format-text-alt",
+            "label": "العنوان",
+            "description": "فارغ = «عالمك، بقواعدك.»",
+            "value": "",
+            "required": false,
+            "maxLength": 60,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "nx_hero_text",
+            "type": "string",
+            "format": "textarea",
+            "label": "النص تحت العنوان",
+            "description": "فارغ = النص الافتراضي عن أقسام المتجر وطريقة الدفع. سطر أو سطران يكفيان.",
+            "value": "",
+            "required": false,
+            "maxLength": 200,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "nx_hero_cta_text",
+            "type": "string",
+            "format": "text",
+            "icon": "sicon-format-text-alt",
+            "label": "نص الزر الرئيسي",
+            "description": "فارغ = «تسوّق كل المنتجات».",
+            "value": "",
+            "required": false,
+            "maxLength": 30,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "nx_hero_cta_url",
+            "type": "string",
+            "format": "url",
+            "icon": "sicon-link",
+            "label": "رابط الزر الرئيسي",
+            "description": "فارغ = صفحة كل المنتجات.",
+            "value": "",
+            "required": false,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "nx_hero_alt_text",
+            "type": "string",
+            "format": "text",
+            "icon": "sicon-format-text-alt",
+            "label": "نص الزر الثاني (اختياري)",
+            "description": "يظهر الزر الثاني فقط عند تعبئة نصه ورابطه.",
+            "value": "",
+            "required": false,
+            "maxLength": 30,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
+            "id": "nx_hero_alt_url",
+            "type": "string",
+            "format": "url",
+            "icon": "sicon-link",
+            "label": "رابط الزر الثاني (اختياري)",
+            "value": "",
+            "required": false,
+            "conditions": [
+                {
+                    "id": "nx_home_hero",
+                    "operation": "=",
+                    "value": true
+                }
+            ]
+        },
+        {
             "id": "nx-static-line2",
             "type": "static",
             "format": "line"
@@ -298,13 +464,13 @@
             "source": "Manual",
             "icon": "sicon-calendar-star",
             "label": "الحملة الموسمية",
-            "description": "«بدون حملة» هو الوضع الأساسي. لا تتغير الحملة تلقائيًا؛ تفعّلها أنت فقط.",
+            "description": "الشتاء مفعّل في الثيم افتراضيًا: ثلج خفيف على الواجهة الجبلية، ولكل زائر زر لإيقافه، ويتوقف تلقائيًا لمن فعّل «تقليل الحركة». اختر «بدون حملة» لإيقافه للجميع.",
             "required": true,
             "selected": [
                 {
-                    "label": "بدون حملة",
-                    "value": "none",
-                    "key": "nx-campaign-none"
+                    "label": "شتاء: ثلج خفيف على الواجهة الجبلية",
+                    "value": "winter",
+                    "key": "nx-campaign-winter"
                 }
             ],
             "options": [
@@ -314,7 +480,7 @@
                     "key": "nx-campaign-none"
                 },
                 {
-                    "label": "شتاء (تساقط ثلج خفيف على الواجهة)",
+                    "label": "شتاء: ثلج خفيف على الواجهة الجبلية",
                     "value": "winter",
                     "key": "nx-campaign-winter"
                 }
@@ -585,8 +751,8 @@
             "icon": "sicon-toggle-off",
             "format": "switch",
             "required": false,
-            "value": false,
-            "selected": false,
+            "value": true,
+            "selected": true,
             "groups": [
                 "header"
             ]
@@ -874,7 +1040,7 @@
                     "id": "static-desc",
                     "type": "static",
                     "format": "description",
-                    "value": "<div>ضع هذا العنصر أولًا في الصفحة الرئيسية: الصورة تمتد خلف رأس الصفحة، وخطوط المنتجات تظهر أسفلها.</div>"
+                    "value": "<div>اختياري: الواجهة الجبلية تظهر تلقائيًا من إعدادات الثيم (NOXUS: الواجهة الجبلية). أضف هذا العنصر أولًا في الصفحة إن أردت التحكم بها من هنا، مع روابط أقسام المتجر أسفلها؛ عندها يحل محل الواجهة التلقائية.</div>"
                 },
                 {
                     "id": "title",

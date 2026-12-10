@@ -116,6 +116,13 @@
   min-height: 0 !important;
 }
 
+/* The hero from the theme settings (home:start) yields to a "NOXUS: Hero"
+   block placed below it: the editor's live view adds the block without
+   reloading the page, so the server could not leave this one out. */
+.nx-home-hero:has(~ .s-block--noxus-hero) {
+  display: none;
+}
+
 /* Header over the photo (home page, before the bar pins on scroll). The bar
    and the top row sit above the hero and let the photo show through. */
 body:has(.s-block--noxus-hero) .site-header--home {

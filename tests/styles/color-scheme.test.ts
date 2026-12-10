@@ -46,11 +46,17 @@ describe('dark_mode setting', () => {
     expect(colorScheme([{ value: 'light', label: 'فاتح' }])).toBe('light');
   });
 
-  it('is light when unset or unknown, so existing stores do not change', () => {
-    expect(colorScheme(undefined)).toBe('light');
-    expect(colorScheme(null)).toBe('light');
-    expect(colorScheme([])).toBe('light');
-    expect(colorScheme('sepia')).toBe('light');
+  it('is dark when unset or unknown: the default twilight.json declares for NOXUS', () => {
+    expect(colorScheme(undefined)).toBe('dark');
+    expect(colorScheme(null)).toBe('dark');
+    expect(colorScheme([])).toBe('dark');
+    expect(colorScheme('sepia')).toBe('dark');
+  });
+
+  it('keeps a scheme the merchant picked', () => {
+    expect(colorScheme('light')).toBe('light');
+    expect(colorScheme([{ value: 'light' }])).toBe('light');
+    expect(colorScheme('system')).toBe('system');
   });
 
   it('tells the browser which canvas to paint before the CSS loads', () => {

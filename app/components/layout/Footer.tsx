@@ -380,7 +380,8 @@ export function Footer({ inSheet = false }: FooterProps = {}) {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   const isCentered = theme.settings?.footer_layout === 'centered';
-  const isDark = !!theme.settings?.footer_is_dark;
+  // On unless the merchant turned it off: twilight.json defaults it to true.
+  const isDark = theme.settings?.footer_is_dark !== false;
   const onMobile = footerShownOnMobile(theme.settings);
 
   const Root = inSheet ? 'div' : 'footer';

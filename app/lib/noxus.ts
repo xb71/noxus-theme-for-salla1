@@ -186,9 +186,33 @@ export function regionStatus(
 
 export type Campaign = 'winter' | 'none';
 
-/** `nx_campaign`: winter only when the merchant picked it. Unknown means none. */
+/** The campaign twilight.json selects by default (`nx_campaign`). */
+export const DEFAULT_CAMPAIGN: Campaign = 'winter';
+
+/**
+ * `nx_campaign`. Missing means the twilight.json default, winter: a store that
+ * never saved its theme settings sends no value. Only an explicit "none" (or a
+ * campaign this theme does not know) turns the seasonal effect off.
+ */
 export function readCampaign(settings: Settings): Campaign {
-  return settingScalar(setting(settings, 'nx_campaign')) === 'winter' ? 'winter' : 'none';
+  const value = settingScalar(setting(settings, 'nx_campaign'));
+  if (value === null) return DEFAULT_CAMPAIGN;
+  return value === 'winter' ? 'winter' : 'none';
+}
+
+/**
+ * A switch the merchant turned off. Salla sends `false`; a value saved through
+ * an older form can arrive as the string "false" or "0". A missing value is
+ * NOT off: the store never saved its settings and the declared default applies.
+ */
+export function isSwitchOff(value: unknown): boolean {
+  return value === false || value === 'false' || value === 0 || value === '0';
+}
+
+/** A text setting, trimmed, or undefined when empty or not text. */
+export function settingText(settings: Settings, id: string): string | undefined {
+  const v = setting(settings, id);
+  return typeof v === 'string' && v.trim() ? v.trim() : undefined;
 }
 
 /** A URL setting, or undefined when empty. */

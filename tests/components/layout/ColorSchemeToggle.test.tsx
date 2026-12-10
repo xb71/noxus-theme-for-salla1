@@ -68,8 +68,14 @@ describe('shopper choice helpers', () => {
 });
 
 describe('ColorSchemeToggle', () => {
-  it('shows by default, before the merchant has saved the setting', () => {
+  it('is hidden on a store that never saved the setting, as twilight.json declares', () => {
     settings = { dark_mode: 'light' };
+    const { container } = render(<ColorSchemeToggle />);
+    expect(container.innerHTML).toBe('');
+  });
+
+  it('shows once the merchant turns it on', () => {
+    settings = { dark_mode: 'light', dark_mode_toggle: true };
     const { container } = render(<ColorSchemeToggle />);
     expect(container.querySelector('button')).not.toBeNull();
   });

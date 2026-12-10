@@ -93,9 +93,11 @@ describe('regions', () => {
 });
 
 describe('campaign', () => {
-  it('is off unless the merchant picks winter', () => {
-    expect(readCampaign({})).toBe('none');
+  it('runs the declared default (winter) until the merchant picks another', () => {
+    expect(readCampaign({})).toBe('winter');
+    expect(readCampaign({ nx_campaign: null })).toBe('winter');
     expect(readCampaign({ nx_campaign: 'none' })).toBe('none');
+    expect(readCampaign({ nx_campaign: [{ value: 'none' }] })).toBe('none');
     expect(readCampaign({ nx_campaign: 'ramadan' })).toBe('none');
     expect(readCampaign({ nx_campaign: [{ value: 'winter' }] })).toBe('winter');
     expect(readCampaign({ nx_campaign: 'winter' })).toBe('winter');

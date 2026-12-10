@@ -66,8 +66,8 @@ describe('StoreLogo', () => {
 });
 
 describe('StoreLogo with the shopper toggle', () => {
-  it('renders both logos for CSS to pick, whatever the merchant scheme (toggle on by default)', () => {
-    settings = { dark_mode: 'light', logo_dark: 'https://cdn.test/dark.png' };
+  it('renders both logos for CSS to pick, whatever the merchant scheme, once the toggle is on', () => {
+    settings = { dark_mode: 'light', dark_mode_toggle: true, logo_dark: 'https://cdn.test/dark.png' };
     const { container } = render(<StoreLogo alt="" />);
     expect(logos(container).map((l) => l.wrapper)).toEqual([
       'contents dark:hidden',
