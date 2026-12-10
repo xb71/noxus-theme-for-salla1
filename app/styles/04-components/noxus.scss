@@ -1,0 +1,1250 @@
+/**
+ * NOXUS components: hero and its sections bar, region block and results,
+ * sections grid, delivery block, product-card meta line, product notice,
+ * listing region bar, 404, and fixes on Salla components.
+ *
+ * The hero always sits on its photograph, so it uses the fixed --nx-* tokens.
+ * Everything below the hero uses the theme tokens (--theme-*), so it follows
+ * the store's light or dark scheme.
+ */
+
+/* ---------- shared ---------------------------------------------------- */
+
+.nx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--nx-radius);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+
+  &--lg {
+    min-height: 52px;
+    padding-inline: 1.75rem;
+    font-size: 1rem;
+  }
+
+  &--primary {
+    background: var(--nx-accent);
+    color: #fff;
+
+    &:hover {
+      background: var(--nx-accent-strong);
+    }
+  }
+
+  &--ghost {
+    border-color: currentColor;
+    color: inherit;
+    background: transparent;
+
+    &:hover {
+      background: rgb(var(--theme-main) / 0.08);
+    }
+  }
+
+  &--quiet {
+    color: rgb(var(--theme-muted));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding-inline: 0.5rem;
+
+    &:hover {
+      color: rgb(var(--theme-main));
+    }
+  }
+}
+
+:is(.nx-btn, .nx-chip, .nx-line, .nx-region__clear, .nx-snow-toggle, .nx-notice a, .nx-404 a, .nx-delivery a):focus-visible,
+.nx-region__input:focus-visible + .nx-region__mark {
+  outline: 2px solid var(--nx-cyan);
+  outline-offset: 2px;
+}
+
+.nx-region__option:has(.nx-region__input:focus-visible) {
+  outline: 2px solid var(--nx-cyan);
+  outline-offset: 3px;
+}
+
+/* One heading style for every NOXUS section: the display face, no eyebrow. */
+.nx-section-title {
+  font-family: var(--nx-font-display);
+  font-weight: 700;
+  font-size: var(--nx-step-3);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: rgb(var(--theme-main));
+  margin-block-end: 0.5rem;
+}
+
+.nx-section-lead {
+  max-width: 40rem;
+  color: rgb(var(--theme-muted));
+  font-size: var(--nx-step-0);
+  line-height: 1.75;
+}
+
+.nx-dev-note {
+  display: inline-block;
+  margin-block: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--nx-accent-soft);
+  border-radius: var(--nx-radius-sm);
+  background: rgb(var(--theme-surface));
+  color: rgb(var(--theme-main));
+  font-size: 0.8125rem;
+}
+
+/* ---------- hero ------------------------------------------------------ */
+
+/* The engine wraps every block in `.s-block`; the hero's wrapper drops the
+   usual block spacing and pulls itself up under the header. */
+.s-block--noxus-hero {
+  margin: 0 !important;
+  padding: 0 !important;
+  margin-block-start: calc(-1 * var(--nx-header-h)) !important;
+  min-height: 0 !important;
+}
+
+/* Header over the photo (home page, before the bar pins on scroll). The bar
+   and the top row sit above the hero and let the photo show through. */
+body:has(.s-block--noxus-hero) .site-header--home {
+  .site-header__topnav,
+  .site-header__bar-outer {
+    position: relative;
+    z-index: 41;
+  }
+
+  .site-header__topnav {
+    background: transparent;
+    border-color: rgb(245 242 250 / 0.14);
+  }
+
+  .site-header__bar:not(.is-scrolled) {
+    background: transparent;
+    color: var(--nx-text);
+  }
+}
+
+.nx-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: var(--nx-header-h) 0;
+  background: rgb(8 40 56); // the photo's dominant colour, while it loads
+  color: var(--nx-text);
+  overflow: hidden;
+}
+
+.nx-hero__picture,
+.nx-hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+}
+
+.nx-hero__photo {
+  object-fit: cover;
+  object-position: 62% 100%;
+}
+
+/* Legibility, not decoration: darken under the header and blend the foot of
+   the photo into the page canvas so the hero runs on into the sections. */
+.nx-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(10 10 31 / 0.55) 0%,
+    rgb(10 10 31 / 0) 22%,
+    rgb(10 10 31 / 0) 58%,
+    rgb(10 10 31 / 0.78) 86%,
+    var(--nx-canvas) 100%
+  );
+}
+
+.nx-snow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  &[data-running='false'] {
+    display: none;
+  }
+}
+
+.nx-hero__inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding-block: 1.5rem 2.5rem;
+}
+
+.nx-hero__copy {
+  max-width: 44rem;
+}
+
+.nx-hero__title {
+  font-family: var(--nx-font-display);
+  font-weight: 800;
+  font-size: var(--nx-step-display);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  margin: 0;
+  text-shadow: 0 1px 24px rgb(10 10 31 / 0.45);
+}
+
+.nx-hero__subtitle {
+  margin-block-start: 1.125rem;
+  max-width: 34rem;
+  font-size: var(--nx-step-1);
+  line-height: 1.75;
+  color: var(--nx-text);
+  opacity: 0.92;
+}
+
+.nx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+
+  /* Over a bright photo (snow, sky) an outline alone can vanish: the ghost
+     button carries its own dark ground, 13:1 behind its text. */
+  .nx-btn--ghost {
+    color: var(--nx-text);
+    border-color: rgb(245 242 250 / 0.55);
+    background: rgb(10 10 31 / 0.62);
+
+    &:hover {
+      background: rgb(10 10 31 / 0.82);
+    }
+  }
+}
+
+/* The store's sections along the foot of the photo: a solid band (no blur),
+   one cell per section, so the first screen reads as more than one product. */
+.nx-hero__lines {
+  position: relative;
+
+  /* Phones: clear the fixed bottom bar (72px + the safe area) so the second
+     row of sections is not under it on the first screen. */
+  @media (max-width: 767px) {
+    body:has(.mobile-bottom-bar) & {
+      padding-block-end: calc(72px + var(--safe-bottom, 0px));
+    }
+  }
+
+  border-block-start: 1px solid rgb(201 167 255 / 0.22);
+  background: rgb(10 10 31 / 0.78);
+}
+
+.nx-snow-toggle {
+  position: absolute;
+  inset-block-start: calc(var(--nx-header-h) + 0.75rem);
+  inset-inline-end: max(1rem, calc((100vw - 1280px) / 2 + 1rem));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 36px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgb(245 242 250 / 0.35);
+  border-radius: 999px;
+  background: rgb(10 10 31 / 0.55);
+  color: var(--nx-text);
+  font-size: 0.8125rem;
+
+  &:hover {
+    background: rgb(10 10 31 / 0.8);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+/* ---------- sections: the hero bar and the sections block --------------- */
+
+.nx-lines__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nx-line {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nx-line__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nx-line__title {
+  font-family: var(--nx-font-display);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.nx-line__caption {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.nx-lines--bar {
+  .nx-lines__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(var(--nx-lines), minmax(0, 1fr));
+    }
+  }
+
+  .nx-lines__item {
+    border-block-end: 1px solid rgb(201 167 255 / 0.14);
+
+    @media (min-width: 1024px) {
+      border-block-end: 0;
+
+      & + & {
+        border-inline-start: 1px solid rgb(201 167 255 / 0.18);
+      }
+    }
+  }
+
+  .nx-lines__item:nth-child(even) {
+    @media (max-width: 1023px) {
+      border-inline-start: 1px solid rgb(201 167 255 / 0.18);
+    }
+  }
+
+  .nx-line {
+    position: relative;
+    padding: 0.875rem 0.875rem 0.875rem 0.5rem;
+    color: var(--nx-text);
+
+    @media (min-width: 1024px) {
+      padding: 1.25rem 1.5rem;
+    }
+
+    /* A thin cyan rule marks the section under the pointer or the keyboard. */
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: -1px;
+      height: 2px;
+      background: var(--nx-cyan);
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+    }
+
+    &:hover::before,
+    &:focus-visible::before {
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::before {
+        transition: none;
+      }
+    }
+  }
+
+  .nx-line__title {
+    font-size: 0.9375rem;
+
+    @media (min-width: 1024px) {
+      font-size: var(--nx-step-1);
+    }
+  }
+
+  .nx-line__caption {
+    color: var(--nx-muted);
+
+    @media (max-width: 1023px) {
+      display: none;
+    }
+  }
+}
+
+.nx-lines-block {
+  padding-block: 1rem;
+}
+
+.nx-lines--grid {
+  margin-block-start: 1.25rem;
+
+  .nx-lines__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(min(var(--nx-lines), 4), minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .nx-line {
+    overflow: hidden;
+    border: 1px solid rgb(var(--theme-line));
+    border-radius: var(--nx-radius-lg);
+    background: rgb(var(--theme-surface));
+    color: rgb(var(--theme-main));
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--nx-accent-soft);
+    }
+  }
+
+  .nx-line__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .nx-line__text {
+    padding: 1rem 1.125rem 1.125rem;
+  }
+
+  .nx-line__title {
+    font-size: var(--nx-step-1);
+  }
+
+  .nx-line__caption {
+    color: rgb(var(--theme-muted));
+  }
+}
+
+/* ---------- region block ---------------------------------------------- */
+
+.nx-regions {
+  padding-block: 1.5rem 0.5rem;
+  scroll-margin-block-start: calc(var(--nx-header-h) + 1rem);
+}
+
+.nx-regions__head {
+  margin-block-end: 1.25rem;
+}
+
+.nx-region {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: rgb(var(--theme-main));
+  min-inline-size: 0;
+}
+
+.nx-region__legend {
+  float: inline-start;
+  width: 100%;
+  padding: 0;
+  font-family: var(--nx-font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.nx-region__help {
+  clear: both;
+  margin-block: 0.25rem 0.875rem;
+  color: rgb(var(--theme-muted));
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.nx-region__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 0.5rem;
+
+  @media (min-width: 768px) {
+    gap: 0.75rem;
+  }
+}
+
+.nx-region__option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 64px;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--nx-line-strong);
+  border-radius: var(--nx-radius);
+  background: rgb(var(--theme-surface));
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+
+  /* Phones: three compact tiles in one row (flag, name, state); the long
+     description stays available to screen readers through aria-describedby. */
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.25rem;
+    min-height: 56px;
+    padding: 0.625rem 0.25rem;
+    text-align: center;
+  }
+
+  &:hover {
+    border-color: var(--nx-accent-soft);
+  }
+
+  &.is-checked {
+    border-color: var(--nx-accent-soft);
+    box-shadow: inset 0 0 0 1px var(--nx-accent-soft);
+    background: var(--nx-deep); // the store colour marks the chosen region
+    color: var(--nx-text);
+  }
+}
+
+/* The native radio stays in the accessibility tree and keyboard order; the
+   card is its visible face. */
+.nx-region__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nx-region__mark {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 1.625rem;
+}
+
+.nx-region__flag {
+  width: 2.25rem;
+  height: 1.5rem;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(245 242 250 / 0.25);
+}
+
+.nx-region__option[data-region='global'] .nx-region__flag {
+  width: 1.625rem;
+  height: 1.625rem;
+  box-shadow: none;
+  color: var(--nx-cyan);
+}
+
+.nx-region__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nx-region__label {
+  font-family: var(--nx-font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.nx-region__desc {
+  color: rgb(var(--theme-muted));
+  font-size: 0.8125rem;
+  line-height: 1.5;
+
+  .is-checked & {
+    color: var(--nx-muted);
+  }
+
+  @media (max-width: 767px) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.nx-region__state {
+  min-height: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--nx-cyan);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nx-region__check {
+  width: 1rem;
+  height: 1rem;
+}
+
+.nx-region__chosen-desc {
+  margin-block-start: 0.625rem;
+  color: rgb(var(--theme-muted));
+  font-size: 0.8125rem;
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.nx-region__clear {
+  margin-block-start: 0.75rem;
+  min-height: 32px;
+  padding-inline: 0.25rem;
+  color: rgb(var(--theme-muted));
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: rgb(var(--theme-main));
+  }
+}
+
+.nx-results-placeholder {
+  min-height: 22rem;
+}
+
+/* ---------- region results (under the hero) --------------------------- */
+
+.nx-results {
+  padding-block: 2rem 1rem;
+  scroll-margin-block-start: calc(var(--nx-header-h) + 1rem);
+}
+
+.nx-results__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+}
+
+.nx-results__title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--nx-font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  color: rgb(var(--theme-main));
+}
+
+.nx-results__flag {
+  width: 2rem;
+  height: 1.375rem;
+  border-radius: 3px;
+  flex: none;
+}
+
+.nx-results__status {
+  margin-block-start: 0.25rem;
+  color: rgb(var(--theme-muted));
+  font-size: 0.9375rem;
+}
+
+.nx-results__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: rgb(var(--theme-main));
+}
+
+.nx-results__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.nx-skeleton-card {
+  aspect-ratio: 3 / 4.4;
+  border-radius: var(--nx-radius);
+  background: rgb(var(--gray-100));
+  animation: nx-pulse 1.4s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes nx-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.nx-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px dashed rgb(var(--theme-line));
+  border-radius: var(--nx-radius);
+  color: rgb(var(--theme-muted));
+}
+
+/* ---------- delivery block ------------------------------------------- */
+
+.nx-delivery {
+  padding-block: 1.5rem;
+}
+
+.nx-delivery__list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 1rem;
+  }
+}
+
+.nx-delivery__item {
+  padding: 1.25rem 1.25rem 1.375rem;
+  border: 1px solid rgb(var(--theme-line));
+  border-radius: var(--nx-radius-lg);
+  background: rgb(var(--theme-surface));
+}
+
+.nx-delivery__icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-block-end: 0.875rem;
+  color: var(--nx-accent-soft);
+}
+
+.nx-delivery__item[data-kind='payment'] .nx-delivery__icon {
+  color: var(--nx-cyan);
+}
+
+.nx-delivery__title {
+  font-family: var(--nx-font-display);
+  font-weight: 700;
+  font-size: var(--nx-step-1);
+  color: rgb(var(--theme-main));
+  margin-block-end: 0.375rem;
+}
+
+.nx-delivery__body {
+  color: rgb(var(--theme-muted));
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.nx-delivery__help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-block-start: 1.25rem;
+  color: rgb(var(--theme-main));
+}
+
+.nx-delivery__help-label {
+  font-weight: 600;
+  margin-inline-end: 0.25rem;
+}
+
+/* ---------- product card meta: kind and (only when it applies) region ---- */
+
+.nx-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+  margin-block-start: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgb(var(--theme-muted));
+}
+
+.nx-card-meta__kind {
+  color: rgb(var(--theme-muted));
+}
+
+.nx-card-meta__region {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: rgb(var(--theme-main));
+  font-weight: 600;
+
+  &--unknown {
+    font-weight: 400;
+    color: rgb(var(--theme-muted));
+  }
+}
+
+.nx-card-meta__flag {
+  width: 1.25rem;
+  height: 0.875rem;
+  border-radius: 2px;
+  flex: none;
+}
+
+.nx-card-meta__region[data-region='global'] .nx-card-meta__flag {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  color: var(--nx-cyan);
+}
+
+/* ---------- product page region notice -------------------------------- */
+
+.nx-notice {
+  margin-block: 1rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid rgb(var(--theme-line));
+  border-inline-start: 4px solid var(--nx-cyan);
+  border-radius: var(--nx-radius);
+  background: rgb(var(--theme-surface-alt));
+  color: rgb(var(--theme-main));
+  font-size: 0.9375rem;
+  line-height: 1.7;
+
+  &--unknown,
+  &--warn {
+    border-inline-start-color: #e8b04a;
+  }
+
+  &--plain {
+    border-inline-start-color: var(--nx-accent-soft);
+  }
+}
+
+.nx-notice__head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-block-end: 0.375rem;
+}
+
+.nx-notice__flag {
+  width: 1.75rem;
+  height: 1.25rem;
+  border-radius: 2px;
+  flex: none;
+}
+
+.nx-notice__title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.nx-notice__statement {
+  font-weight: 600;
+}
+
+.nx-notice__differs {
+  margin-block-start: 0.375rem;
+  font-weight: 600;
+}
+
+.nx-notice__rule {
+  margin-block-start: 0.375rem;
+  color: rgb(var(--theme-muted));
+}
+
+.nx-notice__delivery {
+  margin-block-start: 0.375rem;
+
+  .nx-notice--plain & {
+    margin-block-start: 0;
+  }
+}
+
+.nx-notice__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-block-start: 0.5rem;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+}
+
+/* ---------- listing region bar ---------------------------------------- */
+
+.nx-regionbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin-block-end: 1.25rem;
+  color: rgb(var(--theme-main));
+}
+
+.nx-regionbar__label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.nx-regionbar__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid rgb(var(--gray-400));
+  border-radius: 999px;
+  background: rgb(var(--theme-surface));
+  color: rgb(var(--theme-main));
+  font-weight: 600;
+  font-size: 0.875rem;
+
+  &:hover {
+    border-color: var(--nx-accent-soft);
+  }
+
+  &.is-current {
+    border-color: var(--nx-accent-soft);
+    box-shadow: inset 0 0 0 1px var(--nx-accent-soft);
+  }
+
+  &--plain {
+    border-style: dashed;
+  }
+}
+
+.nx-chip__flag {
+  width: 1.375rem;
+  height: 0.9375rem;
+  border-radius: 2px;
+}
+
+.nx-chip__check {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--nx-cyan);
+}
+
+/* ---------- 404 ------------------------------------------------------- */
+
+/* The engine draws the error code in gray-300: decorative in intent, but it is
+   the page's h1, and on the NOXUS canvas that reads 1.7:1. The light violet
+   reads 9.7:1. */
+[data-testid='error-code'] {
+  color: var(--nx-accent-soft);
+}
+
+.nx-404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.nx-404__hint {
+  color: rgb(var(--theme-muted));
+}
+
+.nx-404__search {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 28rem);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: var(--nx-radius);
+    border-color: rgb(var(--gray-400));
+  }
+
+  /* The button keeps its label on one line; the field gives way. */
+  button {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+.nx-404__support {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- type: headings in the display face ------------------------ */
+
+:is(h1, h2).s-block__title,
+.s-block__title :is(h1, h2),
+.s-slider-block__title,
+.main-content h1 {
+  font-family: var(--nx-font-display);
+}
+
+/* Local preview badge (dev only). */
+.nx-preview-label {
+  position: fixed;
+  inset-block-end: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 60;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.375rem 0.75rem;
+  border: 1px solid #e8b04a;
+  border-radius: var(--nx-radius-sm);
+  background: #1d1a10;
+  color: #f6e2b8;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+/* ---------- accessibility fixes on Salla components ------------------- */
+
+/* Gallery dots: an 8px dot with a 24px touch target (WCAG 2.2 target size). */
+.details-slider .swiper-pagination-bullet {
+  box-sizing: content-box;
+  padding: 8px;
+  background-clip: content-box;
+}
+
+/* Offers on the product page: Salla's secondary text is too faint on the
+   NOXUS dark surfaces; the muted token reads 9:1. */
+html[data-color-scheme='dark'] {
+  #offers-slider .s-slider-block__title-right p,
+  .s-offer-min-items {
+    color: rgb(var(--theme-muted));
+    opacity: 1; // Salla also dims it to 0.6, which undid the colour
+  }
+}
+
+/* ---------- header: emblem and wordmark -------------------------------- */
+
+/* A square emblem (the NOXUS logo) reads small in a 48px header; the store
+   name beside it, in the display face, carries the brand. */
+.site-header__brand:has(.nx-wordmark) {
+  gap: 0.625rem;
+
+  img {
+    width: auto;
+    max-width: 56px;
+  }
+}
+
+.nx-wordmark {
+  font-family: var(--nx-font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgb(var(--theme-main));
+  white-space: nowrap;
+
+  @media (max-width: 1023px) {
+    font-size: 1.0625rem;
+  }
+
+  .site-header__bar:not(.is-scrolled) & {
+    body:has(.s-block--noxus-hero) .site-header--home & {
+      color: var(--nx-text);
+    }
+  }
+}
+
+/* ---------- mobile bottom bar: no frosted glass ------------------------- */
+
+/* The starter's bar sits on a blurred glass scrim; NOXUS uses no glass. The
+   page fades into the canvas colour under the bar instead. */
+html[data-nx-brand] .mobile-bottom-bar-scrim {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  mask-image: none;
+  -webkit-mask-image: none;
+  background: linear-gradient(to top, rgb(var(--theme-page)) 45%, rgb(var(--theme-page) / 0));
+}
+
+/* ---------- product card: full button label on narrow cards ------------- */
+
+/* Two cards per row on a phone leave the add-to-cart ~120px beside the heart:
+   Salla's button padding cut "أضف إلى السلة" to "أضف إ…". Less padding and a
+   step smaller type keep the whole label. */
+.s-product-card-content-footer .s-button-btn {
+  padding-inline: 0.5rem;
+  white-space: nowrap;
+
+  @media (max-width: 479px) {
+    font-size: 0.8125rem;
+  }
+}
+
+/* ---------- after the order: thank-you and order pages ---------------- */
+
+.nx-next {
+  margin-block: 1rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid rgb(var(--theme-line));
+  border-inline-start: 4px solid var(--nx-accent-soft);
+  border-radius: var(--nx-radius);
+  background: rgb(var(--theme-surface-alt));
+  color: rgb(var(--theme-main));
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  text-align: start;
+}
+
+.nx-next__title {
+  font-family: var(--nx-font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin-block-end: 0.5rem;
+}
+
+.nx-next__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nx-next__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.nx-next__kind {
+  font-weight: 700;
+
+  &::after {
+    content: ':';
+  }
+}
+
+.nx-next__note {
+  flex-basis: 100%;
+  color: rgb(var(--theme-muted));
+}
+
+.nx-next__help,
+.nx-orders-help {
+  color: rgb(var(--theme-muted));
+}
+
+.nx-orders-help {
+  margin-block-end: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.nx-next__link {
+  margin-inline-end: 1rem;
+  color: var(--nx-accent-soft);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:focus-visible {
+    outline: 2px solid var(--nx-cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Light scheme: the light violet is for dark grounds; links take the violet. */
+html:not([data-color-scheme='dark']) .nx-next__link {
+  color: var(--nx-accent);
+}
+
+/* Salla's thank-you and order components draw text in #333 / #666, which suits
+   a light page; on the NOXUS dark canvas that is 1.5:1. Theme tokens instead. */
+html[data-color-scheme='dark'] {
+  .s-thank-you-header-title,
+  .s-order-payment-total :is(dt, dd) {
+    color: rgb(var(--theme-main));
+  }
+
+  .s-thank-you-header-subtitle,
+  [class*='thank-you-header'] :is(span, time),
+  .s-order-payment-row :is(dt, dd) {
+    color: rgb(var(--theme-muted));
+  }
+
+  /* The "+n" counter over the order's item thumbnails. */
+  .s-order-items-thumb {
+    background-color: rgb(var(--theme-surface-alt));
+    color: rgb(var(--theme-main));
+  }
+}
+
+/* ---------- account pages: the header band ----------------------------- */
+
+/* The starter paints the account band in a bright primary gradient across
+   the full width. NOXUS uses the store colour, flat, with the canvas line
+   under it; white on #270057 is 17:1. */
+html[data-nx-brand] .profile-header.gradient-bg {
+  background-image: none;
+  background-color: var(--nx-deep);
+  border-block-end: 1px solid rgb(201 167 255 / 0.18);
+
+  a,
+  .breadcrumbs,
+  [class*='breadcrumb'] {
+    color: rgb(245 242 250 / 0.85);
+  }
+}
