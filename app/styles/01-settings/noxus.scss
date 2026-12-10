@@ -1,0 +1,161 @@
+/**
+ * NOXUS settings: brand tokens, the heading face, and the dark palette.
+ *
+ * Palette (owner brief): charcoal canvas, violet accent, a measured cyan.
+ * Every text pair used below was checked against WCAG 2.2 AA (see
+ * docs/ACCEPTANCE.md for the table); the accent is a fill or a 3:1 boundary,
+ * never small text on the canvas.
+ */
+
+/* Alexandria (OFL 1.1, app/styles/fonts/Alexandria-OFL.txt), variable weight.
+   Headings only; body text keeps the merchant's Salla font (var(--font-main)).
+   Split by script so a Latin-only heading never downloads the Arabic file. */
+@font-face {
+  font-family: 'NX Alexandria';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/alexandria-arabic-wght-normal.woff2') format('woff2-variations'),
+    url('../fonts/alexandria-arabic-wght-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: 'NX Alexandria';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/alexandria-latin-wght-normal.woff2') format('woff2-variations'),
+    url('../fonts/alexandria-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Taken from the NOXUS logo and the store's own colour (#270057):
+     the logo's navy-black backdrop, its violet and its ice cyan. */
+  --nx-canvas: #0a0a1f;
+  --nx-surface: #14122e;
+  --nx-surface-2: #1d1a3b;
+  --nx-deep: #270057; // the store colour: large brand surfaces (white 17:1)
+  --nx-line: #2c2850;
+  --nx-line-strong: #6e68a0; // 3.6:1 on surface: a visible control boundary
+  --nx-accent: #7b3fe4; // fills with white text (5.7:1), 3.4:1 against the canvas
+  --nx-accent-strong: #6a2bd3; // hover/pressed fill (7.2:1 with white)
+  --nx-accent-soft: #c9a7ff; // text and borders on dark (9:1 on surface)
+  --nx-cyan: #43ddf2; // focus ring and the selected tick (11:1 on surface)
+  --nx-text: #f5f2fa;
+  --nx-muted: #bdb7d6;
+
+  --nx-font-display: 'NX Alexandria', var(--font-main), system-ui, sans-serif;
+  /* Type scale (major third from 16px). Display sizes grow with the viewport. */
+  --nx-step--1: 0.8125rem;
+  --nx-step-0: 1rem;
+  --nx-step-1: 1.1875rem;
+  --nx-step-2: 1.5rem;
+  --nx-step-3: clamp(1.4375rem, 1.1rem + 1.1vw, 1.9375rem);
+  --nx-step-display: clamp(2.25rem, 1.2rem + 4.2vw, 4.25rem);
+  --nx-radius-sm: 6px;
+  --nx-radius: 10px;
+  --nx-radius-lg: 14px;
+
+  /* Height of the header stack the hero runs under (bar, plus the lg topnav). */
+  --nx-header-h: 72px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nx-header-h: 89px; // 88px bar + its 1px border
+  }
+
+  body:has(.site-header__topnav) {
+    --nx-header-h: 130px; // + the 41px top row
+  }
+}
+
+/* The NOXUS dark palette replaces the starter's neutral dark greys. Same
+   channel format as `dark-color-tokens` (global.scss), so every Tailwind
+   utility and engine component that reads them follows. */
+@mixin nx-dark-tokens {
+  --gray-50: 20 18 46;
+  --gray-100: 27 24 56;
+  --gray-200: 40 36 74;
+  --gray-300: 58 54 96;
+  --gray-400: 140 134 180; // text-gray-400 is used for labels: 4.9:1 even on surface-alt
+  --gray-500: 158 153 194;
+  --gray-600: 176 171 206;
+  --gray-700: 199 195 222;
+  --gray-800: 224 221 238;
+  --gray-900: 240 238 249;
+  --gray-950: 248 247 253;
+
+  --theme-page: 10 10 31;
+  --theme-surface: 20 18 46;
+  --theme-surface-alt: 29 26 59;
+  --theme-main: 245 242 250;
+  --theme-muted: 189 183 214;
+  --theme-line: 44 40 80;
+  --theme-cashback: 201 167 255;
+
+  --main-text-color: #f5f2fa;
+  --main-text-color-dark: #e0ddee;
+  --color-grey: #1d1a3b;
+  --color-light-grey: #2c2850;
+  --infinte-color: #45406e;
+}
+
+html[data-color-scheme='dark'] {
+  @include nx-dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-color-scheme='system'] {
+    @include nx-dark-tokens;
+  }
+}
+
+/* `nx_brand_colors` on: the engine writes the merchant's colours inline on
+   <html>; the body redefines them, and everything inside the body inherits
+   these. White on the violet is 5.7:1. The first selector matches the
+   starter's dark-mode swap of a dark merchant colour (global.scss) at equal
+   specificity and comes later, so it wins. */
+html[data-nx-brand] body.color-mode-dark,
+html[data-nx-brand] body {
+  --theme-brand-reverse: #ffffff;
+  --color-primary: #7b3fe4;
+  --color-primary-dark: #6a2bd3;
+  --color-primary-light: #9a51de;
+  --color-primary-reverse: #ffffff;
+  --color-reverse-primary: #ffffff;
+  --color-text-reverse: #ffffff;
+  --color-reverse-text: #ffffff;
+  --color-title: #f5f2fa;
+  --color-secondary: #43ddf2;
+}
+
+html[data-nx-brand]:not([data-color-scheme='dark']) body {
+  --color-title: #270057;
+}
+
+/* The violet is a fill colour (white text on it 5.7:1). As text on the dark
+   canvas it reads only 3.4:1, so primary-coloured text uses the light violet. */
+html[data-nx-brand][data-color-scheme='dark'] body .text-primary {
+  color: var(--nx-accent-soft);
+}
+
+/* The store's own dark surfaces (`footer_is_dark`, `topnav_is_dark`) are fixed
+   greys in the starter. With NOXUS colours on they take the brand instead: the
+   footer the store colour, the top row the logo's navy. Their text keeps the
+   starter's pinned light-mode greys, which read 7:1 or more on both. */
+html[data-nx-brand] body.footer-is-dark .store-footer:not(.store-footer--sheet) {
+  background-color: #1b003d;
+
+  > .store-footer__inner {
+    background-color: var(--nx-deep);
+  }
+}
+
+html[data-nx-brand] body.topnav-is-dark .site-header__topnav {
+  background-color: var(--nx-canvas);
+}
