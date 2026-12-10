@@ -194,6 +194,7 @@ body:has(.s-block--noxus-hero) .site-header--home {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  animation: nx-snow-in 1.2s ease-out both;
 
   &[data-running='false'] {
     display: none;
@@ -1253,6 +1254,13 @@ html[data-nx-brand] .profile-header.gradient-bg {
   .breadcrumbs,
   [class*='breadcrumb'] {
     color: rgb(245 242 250 / 0.85);
+  }
+}
+
+/* The snow starts after the page has loaded: it fades in rather than pops. */
+@keyframes nx-snow-in {
+  from {
+    opacity: 0;
   }
 }
 

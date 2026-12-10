@@ -6,7 +6,7 @@ import { readCampaign, setting } from '../../lib/noxus';
 import { HeroPicture } from '../noxus/HeroPicture';
 import { LineLinks, type LineItem } from '../noxus/LineLinks';
 
-// Loaded only when the merchant runs the winter campaign, after hydration.
+// Loaded only in the winter campaign, once the page has loaded and is idle.
 const Snowfall = lazy(() => import('../noxus/Snowfall').then((m) => ({ default: m.Snowfall })));
 
 export interface NoxusHeroProps {
@@ -58,10 +58,38 @@ function useSnowPreference(defaultOn: boolean) {
   return [on, toggle] as const;
 }
 
-function useMounted() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
+/**
+ * True once the page has loaded and the browser is idle: the snow starts
+ * then, so it never competes with the first paint or hydration on a slow
+ * phone. On a fast device that is well under a second after load.
+ */
+function useLoadedAndIdle() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    let idle: number | undefined;
+    let timer: number | undefined;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const go = () => {
+      if (!cancelled) setReady(true);
+    };
+    const schedule = () => {
+      if (win.requestIdleCallback) idle = win.requestIdleCallback(go, { timeout: 2500 });
+      else timer = window.setTimeout(go, 500);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', schedule);
+      if (idle !== undefined) win.cancelIdleCallback?.(idle);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, []);
+  return ready;
 }
 
 /**
@@ -76,7 +104,7 @@ function useMounted() {
 export const NoxusHero = memo(function NoxusHero({ data }: NoxusHeroProps) {
   const { t } = useTranslation();
   const { settings } = useTheme();
-  const mounted = useMounted();
+  const snowReady = useLoadedAndIdle();
 
   const winter = readCampaign(settings) === 'winter';
   const [snowOn, toggleSnow] = useSnowPreference(setting(settings, 'nx_snow_default') !== false);
@@ -93,7 +121,7 @@ export const NoxusHero = memo(function NoxusHero({ data }: NoxusHeroProps) {
     <div className={`nx-hero${winter ? ' nx-hero--winter' : ''}${lines.length ? ' nx-hero--with-lines' : ''}`}>
       <HeroPicture src={text(data.image)} alt={text(data.image_alt) ?? ''} />
       <div className="nx-hero__scrim" aria-hidden="true" />
-      {winter && mounted && (
+      {winter && snowReady && (
         <Suspense fallback={null}>
           <Snowfall running={snowOn} />
         </Suspense>
