@@ -18,6 +18,7 @@ import {
   shopperToggleEnabled,
 } from '../lib/colorScheme';
 import { HOME_ROUTE_ID, LISTING_ROUTE_IDS, PRODUCT_ROUTE_ID } from '../lib/routeIds';
+import { readCampaign } from '../lib/noxus';
 import { withStoreOrganizationName, type AdaptedHeadResult } from '../lib/seoHead';
 import appCssUrl from '../styles/app.css?url';
 import homeCriticalCss from '../styles/critical.scss?inline';
@@ -113,8 +114,20 @@ function RootComponent() {
   const ctx = getTwilightContext();
   const settings = readThemeSettings(ctx);
   const scheme = settingsColorScheme(settings);
+  // NOXUS: brand colours and the seasonal campaign are on <html> from the
+  // server's first byte, so the first paint is already in NOXUS colours and
+  // dressed for the season (ThemeLayout keeps them in step afterwards).
+  const nxBrand = (settings as { nx_brand_colors?: unknown } | undefined)?.nx_brand_colors !== false;
+  const campaign = readCampaign(settings);
   return (
-    <html lang={ctx.locale} dir={ctx.dir} data-color-scheme={scheme} suppressHydrationWarning>
+    <html
+      lang={ctx.locale}
+      dir={ctx.dir}
+      data-color-scheme={scheme}
+      data-nx-brand={nxBrand ? 'on' : undefined}
+      data-nx-campaign={campaign === 'winter' ? 'winter' : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="UTF-8" />
         <meta name="color-scheme" content={colorSchemeMeta(scheme)} />

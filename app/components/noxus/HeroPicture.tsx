@@ -1,4 +1,5 @@
 import { preload } from 'react-dom';
+import { getCdnImageSrcSet, getCdnImageUrl } from '@salla.sa/twilight-theme-engine/utils/cdn-image';
 import manifest from '../../assets/hero/manifest.json';
 
 /**
@@ -38,13 +39,33 @@ function srcSet(variant: Variant, format: Format): string {
 
 const TALL_QUERY = '(max-aspect-ratio: 1/1)';
 
-/** The smallest wide crop: the <img> fallback and the preload's `href`. */
-const fallback0 = () => sets.wide[0];
+/** The largest size a crop has in a format. */
+function largest(variant: Variant, format: Format): Entry {
+  const withFormat = sets[variant].filter((v) => v.bytes[format]);
+  return withFormat[withFormat.length - 1] ?? sets[variant][0];
+}
+
+/** Widths Salla's CDN renders a merchant photo at: up to 4K for large screens. */
+const CDN_WIDTHS = [960, 1280, 1920, 2560, 3840] as const;
+/** A photo shown edge to edge: high quality, the CDN still picks AVIF or WebP. */
+const CDN_QUALITY = 88;
 
 export function HeroPicture({ src, alt }: { src?: string; alt: string }) {
   if (src) {
-    // The merchant's own photo replaces the bundled one.
-    return <img className="nx-hero__photo" src={src} alt={alt} fetchPriority="high" decoding="async" />;
+    // The merchant's own photo (the hero's image setting) replaces the bundled
+    // one, served by Salla's CDN at the screen's size, up to 4K, at high quality.
+    // React preloads this <img> by itself (it is not inside a <picture>).
+    return (
+      <img
+        className="nx-hero__photo"
+        src={getCdnImageUrl(src, { width: 1920, quality: CDN_QUALITY }) ?? src}
+        srcSet={getCdnImageSrcSet(src, CDN_WIDTHS, { quality: CDN_QUALITY })}
+        sizes="100vw"
+        alt={alt}
+        fetchPriority="high"
+        decoding="async"
+      />
+    );
   }
 
   // The photo is the page's largest paint. React preloads a plain <img> by
@@ -52,7 +73,7 @@ export function HeroPicture({ src, alt }: { src?: string; alt: string }) {
   // the top of <head>, each for the screens that use it: a phone downloads
   // only the tall crop, a wide screen only the wide one (AVIF; a browser
   // without AVIF skips these and takes the WebP from <picture> as before).
-  preload(url('tall', sets.tall[sets.tall.length - 1].width, 'avif'), {
+  preload(url('tall', largest('tall', 'avif').width, 'avif'), {
     as: 'image',
     type: 'image/avif',
     imageSrcSet: srcSet('tall', 'avif'),
@@ -60,7 +81,7 @@ export function HeroPicture({ src, alt }: { src?: string; alt: string }) {
     media: TALL_QUERY,
     fetchPriority: 'high',
   });
-  preload(url('wide', fallback0().width, 'avif'), {
+  preload(url('wide', largest('wide', 'avif').width, 'avif'), {
     as: 'image',
     type: 'image/avif',
     imageSrcSet: srcSet('wide', 'avif'),
@@ -69,7 +90,8 @@ export function HeroPicture({ src, alt }: { src?: string; alt: string }) {
     fetchPriority: 'high',
   });
 
-  const fallback = sets.wide[0];
+  // Browsers without AVIF take the WebP crops; the <img> itself is the wide WebP.
+  const fallback = largest('wide', 'webp');
   return (
     <picture className="nx-hero__picture">
       <source media={TALL_QUERY} type="image/avif" srcSet={srcSet('tall', 'avif')} sizes="100vw" />

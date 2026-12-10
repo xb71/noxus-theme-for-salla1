@@ -134,8 +134,6 @@
   "nx.hero.title": "Your world, your rules.",
   "nx.hero.subtitle": "Cards and subscriptions, mods and software, and gear for players in one store, paid on Salla's secure checkout.",
   "nx.hero.cta": "Shop all products",
-  "nx.snow.pause": "Stop the snowfall",
-  "nx.snow.play": "Start the snowfall",
   "nx.guide.help": "Need help?",
   "nx.guide.faq": "FAQ",
   "nx.guide.activation": "Redemption guide",
@@ -198,5 +196,8 @@
   "nx.products.picked": "Picked for you",
   "nx.sections.title": "Store sections",
   "nx.badge.beta": "BETA",
-  "nx.badge.beta_long": "Beta release (BETA)"
+  "nx.badge.beta_long": "Beta release (BETA)",
+  "nx.hero.quick": "Store sections",
+  "nx.trust.payment": "Pay on Salla’s secure page",
+  "nx.trust.digital": "Digital products, no shipping"
 }

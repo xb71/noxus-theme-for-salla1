@@ -11,10 +11,26 @@ import {
 const state = vi.hoisted(() => ({
   settings: {} as Record<string, unknown>,
   match: undefined as undefined | { loaderData?: { components?: Array<{ path?: string }> } },
+  categories: [] as Array<{ id: number; name: string; url: string }>,
+  products: [] as Array<{ id: number; name: string; url: string; image?: { url?: string } }>,
 }));
 
 vi.mock('@tanstack/react-router', () => ({
   useMatch: () => state.match,
+}));
+// The hero lists the store's sections as quick links (a category query).
+vi.mock('@tanstack/react-query', () => ({
+  useQuery: (options: { enabled?: boolean; queryKey?: unknown[] }) => {
+    if (options.enabled === false) return { data: undefined };
+    return options.queryKey?.[0] === 'products' ? { data: { items: state.products } } : { data: state.categories };
+  },
+}));
+vi.mock('@salla.sa/twilight-theme-engine/api/category', () => ({
+  category: { queries: { list: () => ({ queryKey: ['categories'] }) } },
+}));
+// The hero shows the store's newest products beside its words (a product query).
+vi.mock('@salla.sa/twilight-theme-engine/api/product', () => ({
+  product: { queries: { list: () => ({ queryKey: ['products'] }) } },
 }));
 vi.mock('@salla.sa/twilight-theme-engine/hooks/useTheme', () => ({
   useTheme: () => ({ settings: state.settings }),
@@ -35,6 +51,8 @@ vi.mock('../../../app/components/noxus/Snowfall', () => ({ Snowfall: () => null 
 beforeEach(() => {
   state.settings = {};
   state.match = { loaderData: { components: [] } };
+  state.categories = [];
+  state.products = [];
 });
 afterEach(cleanup);
 
@@ -104,6 +122,54 @@ describe('DefaultHomeHero', () => {
     state.settings = { nx_hero_alt_text: 'مودات' };
     const { container } = render(<DefaultHomeHero />);
     expect(container.querySelectorAll('.nx-hero__actions a')).toHaveLength(1);
+  });
+});
+
+describe('NoxusHero for customers', () => {
+  it('gives visitors no snow control: the merchant’s campaign decides', () => {
+    const { container } = render(<DefaultHomeHero />);
+    expect(container.querySelector('.nx-snow-toggle')).toBeNull();
+    expect(container.querySelector('button')).toBeNull();
+  });
+
+  it('links the store’s sections under the buttons, and says how payment and delivery work', () => {
+    state.categories = [
+      { id: 1, name: 'مودات BeamNG.drive', url: 'https://noxus1.store/c1' },
+      { id: 2, name: '  ', url: '/c2' },
+    ];
+    const { container } = render(<DefaultHomeHero />);
+    const quick = [...container.querySelectorAll('.nx-hero__quick-link')].map((a) => [a.textContent, a.getAttribute('href')]);
+    expect(quick).toEqual([['مودات BeamNG.drive', 'https://noxus1.store/c1']]);
+    const trust = container.querySelector('.nx-hero__trust')?.textContent ?? '';
+    expect(trust).toContain(ar['nx.trust.payment']);
+    expect(trust).toContain(ar['nx.trust.digital']);
+  });
+
+  it('keeps the quick-links row (empty) while the sections load, so nothing moves', () => {
+    const { container } = render(<DefaultHomeHero />);
+    expect(container.querySelector('.nx-hero__quick')).not.toBeNull();
+    expect(container.querySelector('.nx-hero__quick-list')).toBeNull();
+  });
+});
+
+describe('the hero showcase', () => {
+  it('shows the newest products’ pictures beside the words, as decoration only', () => {
+    state.products = [
+      { id: 1, name: 'NOXUS Desert Pack', url: '/p1', image: { url: 'https://cdn.example/p1.webp' } },
+      { id: 2, name: 'بلا صورة', url: '/p2' },
+    ];
+    const { container } = render(<DefaultHomeHero />);
+    const showcase = container.querySelector('.nx-hero__showcase');
+    expect(showcase?.getAttribute('aria-hidden')).toBe('true');
+    expect(showcase?.classList.contains('nx-hero__showcase--1')).toBe(true);
+    const imgs = [...container.querySelectorAll('.nx-showcase-card img')];
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0].getAttribute('alt')).toBe('');
+    expect(container.querySelector('.nx-hero__showcase a')).toBeNull();
+  });
+
+  it('shows nothing for a store without product pictures', () => {
+    expect(render(<DefaultHomeHero />).container.querySelector('.nx-hero__showcase')).toBeNull();
   });
 });
 

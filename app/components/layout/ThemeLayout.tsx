@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { readCampaign } from '../../lib/noxus';
 import type { ReactNode } from 'react';
 import { useRouterState } from '@tanstack/react-router';
 import themeTranslations from 'virtual:twilight/theme-translations';
@@ -179,12 +180,15 @@ export function ThemeLayout({ children }: ThemeLayoutProps) {
   // Same call as the scheme: a second useDocumentClass here would replace it.
   const nxBrand =
     (theme?.settings as { nx_brand_colors?: unknown } | undefined)?.nx_brand_colors !== false;
+  const campaign = readCampaign(theme?.settings);
   useDocumentClass({
     html: {
       ...(!toggleEnabled || hydrated
         ? { 'data-color-scheme': scheme, ...(isDark ? { class: 'dark' } : {}) }
         : {}),
       ...(nxBrand ? { 'data-nx-brand': 'on' } : {}),
+      // NOXUS seasonal campaign: winter dresses the whole store (noxus.scss).
+      ...(campaign === 'winter' ? { 'data-nx-campaign': 'winter' } : {}),
     },
   });
 

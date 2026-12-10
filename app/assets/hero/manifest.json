@@ -4,49 +4,45 @@
       "width": 1280,
       "height": 713,
       "bytes": {
-        "avif": 28373,
-        "webp": 40518
+        "avif": 61511
       }
     },
     {
       "width": 1920,
       "height": 1071,
       "bytes": {
-        "avif": 53268,
-        "webp": 89006
+        "avif": 126968,
+        "webp": 131796
       }
     },
     {
       "width": 2560,
       "height": 1427,
       "bytes": {
-        "avif": 93334
+        "avif": 245937
       }
     }
   ],
   "tall": [
     {
-      "width": 480,
-      "height": 600,
-      "bytes": {
-        "avif": 13690,
-        "webp": 18450
-      }
-    },
-    {
       "width": 720,
       "height": 900,
       "bytes": {
-        "avif": 24325,
-        "webp": 35954
+        "avif": 56844
       }
     },
     {
       "width": 960,
       "height": 1200,
       "bytes": {
-        "avif": 39637,
-        "webp": 64362
+        "webp": 95652
+      }
+    },
+    {
+      "width": 1200,
+      "height": 1500,
+      "bytes": {
+        "avif": 176115
       }
     }
   ],

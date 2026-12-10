@@ -105,7 +105,7 @@ registerHomeComponents({
 // `custom-testimonials` gets `s-block--full-bg` so the gray band runs edge-to-edge.
 registerHomeComponentConfig({
   // Full-bleed photo that runs up behind the header (04-components/noxus.scss).
-  'noxus-hero': { className: 's-block s-block--noxus-hero', height: '100svh' },
+  'noxus-hero': { className: 's-block s-block--noxus-hero', height: '86svh' },
   'noxus-regions': { className: 's-block s-block--noxus-regions', height: '260px' },
   'noxus-lines': { className: 's-block s-block--noxus-lines', height: '320px' },
   'noxus-delivery': { className: 's-block s-block--noxus-delivery', height: '360px' },

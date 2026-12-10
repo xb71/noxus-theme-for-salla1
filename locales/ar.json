@@ -134,8 +134,6 @@
   "nx.hero.title": "عالمك، بقواعدك.",
   "nx.hero.subtitle": "بطاقات واشتراكات، مودات وبرامج، وإكسسوارات للاعبين في متجر واحد، والدفع عبر صفحة سلة الآمنة.",
   "nx.hero.cta": "تسوّق كل المنتجات",
-  "nx.snow.pause": "إيقاف تساقط الثلج",
-  "nx.snow.play": "تشغيل تساقط الثلج",
   "nx.guide.help": "تحتاج مساعدة؟",
   "nx.guide.faq": "الأسئلة الشائعة",
   "nx.guide.activation": "دليل التفعيل",
@@ -198,5 +196,8 @@
   "nx.products.picked": "اخترناها لك",
   "nx.sections.title": "أقسام المتجر",
   "nx.badge.beta": "BETA",
-  "nx.badge.beta_long": "إصدار تجريبي (BETA)"
+  "nx.badge.beta_long": "إصدار تجريبي (BETA)",
+  "nx.hero.quick": "أقسام المتجر",
+  "nx.trust.payment": "الدفع عبر صفحة سلة الآمنة",
+  "nx.trust.digital": "منتجات رقمية بلا شحن"
 }

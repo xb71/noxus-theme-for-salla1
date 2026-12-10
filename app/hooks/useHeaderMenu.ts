@@ -6,6 +6,7 @@ import { useTranslation } from '@salla.sa/twilight-theme-engine/i18n';
 import type { MenuItem } from '@salla.sa/twilight-theme-engine/types';
 import { pruneUntitled } from '../lib/menuOverflow';
 import { categoryMenuItems } from '../lib/homeContent';
+import { useHydrated } from './useHydrated';
 
 export { categoryMenuItems, CATEGORY_MENU_MAX } from '../lib/homeContent';
 
@@ -20,10 +21,14 @@ export function useHeaderMenu(): { items: MenuItem[]; isSuccess: boolean; fromCa
   const header = useQuery(menu.queries.header());
   const own = useMemo(() => pruneUntitled(header.data ?? []), [header.data]);
   const menuEmpty = header.isSuccess && own.length === 0;
+  // The categories stand in once the page is interactive: the server and the
+  // browser can hold different cached categories, which would break hydration.
+  const hydrated = useHydrated();
   const categories = useQuery({ ...category.queries.list(), enabled: menuEmpty });
   const fallback = useMemo(
-    () => (menuEmpty ? categoryMenuItems(categories.data, t('nx.nav.all_products', 'All products')) : []),
-    [menuEmpty, categories.data, t]
+    () =>
+      menuEmpty && hydrated ? categoryMenuItems(categories.data, t('nx.nav.all_products', 'All products')) : [],
+    [menuEmpty, hydrated, categories.data, t]
   );
 
   if (!menuEmpty) return { items: own, isSuccess: header.isSuccess, fromCategories: false };
